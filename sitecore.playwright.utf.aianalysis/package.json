@@ -1,0 +1,91 @@
+{
+  "name": "sitecore-playwright-utf-aianalysis",
+  "version": "1.0.0",
+  "description": "AI-powered Playwright test failure analyzer using Claude - Automatically analyzes test failures with intelligent insights, root cause detection, and fix suggestions",
+  "keywords": [
+    "playwright",
+    "test",
+    "reporter",
+    "ai",
+    "claude",
+    "anthropic",
+    "failure-analysis",
+    "testing",
+    "automation",
+    "sitecore",
+    "utf",
+    "test-analysis",
+    "ai-testing"
+  ],
+  "author": "Sitecore",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mirara9/PlaywrightAI.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mirara9/PlaywrightAI/issues"
+  },
+  "homepage": "https://github.com/mirara9/PlaywrightAI#readme",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    ".env.example",
+    "PACKAGE_README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "require": "./dist/index.js",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./reporter": {
+      "types": "./dist/reporters/ai-analyzer.reporter.d.ts",
+      "require": "./dist/reporters/ai-analyzer.reporter.js",
+      "default": "./dist/reporters/ai-analyzer.reporter.js"
+    },
+    "./types": {
+      "types": "./dist/reporters/types/ai-analyzer.types.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc",
+    "clean": "rimraf dist",
+    "prebuild": "npm run clean",
+    "prepublishOnly": "npm run build",
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:package": "npm pack && tar -tzf *.tgz",
+    "report": "start reports/monocart-report.html",
+    "inject-ai-monocart": "ts-node scripts/inject-ai-to-monocart.ts",
+    "inject-ai": "ts-node scripts/inject-ai-into-playwright-report.ts",
+    "inject-dark-mode": "ts-node scripts/inject-dark-mode-to-report.ts"
+  },
+  "peerDependencies": {
+    "@playwright/test": "^1.40.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.71.2",
+    "dotenv": "^17.2.3",
+    "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^25.0.3",
+    "@types/sharp": "^0.31.1",
+    "monocart-reporter": "^2.9.23",
+    "rimraf": "^6.0.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
